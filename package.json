@@ -1,0 +1,36 @@
+{
+  "name": "car-scratch-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "echo \"no lint in phase 1\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/camera": "^7.0.2",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/filesystem": "^7.1.4",
+    "@capacitor/geolocation": "^7.1.5",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/share": "^7.0.2",
+    "image-size": "1.1.1",
+    "jspdf": "^3.0.3",
+    "next": "14.2.5",
+    "openai": "^4.56.0",
+    "pdfkit": "^0.17.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "svg-to-pdfkit": "^0.1.8",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@types/node": "20.11.30",
+    "@types/react": "18.2.66",
+    "@types/react-dom": "18.2.22",
+    "typescript": "5.4.5"
+  }
+}

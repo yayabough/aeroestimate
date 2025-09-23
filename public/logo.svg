@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="metallic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c0c0c0"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#888888"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="150" cy="150" r="140" fill="url(#metallic)" stroke="#1d9bf0" stroke-width="6"/>
+  <path d="M50 180 Q150 80 250 180" stroke="#1d9bf0" stroke-width="12" fill="none" filter="url(#glow)"/>
+  <path d="M80 180 L220 180 Q200 220 150 220 Q100 220 80 180Z" fill="#1c1f24" stroke="#00ff9c" stroke-width="4"/>
+</svg>

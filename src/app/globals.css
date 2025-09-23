@@ -1,0 +1,78 @@
+/* src/app/globals.css */
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b0f14;
+  color: #e6eef7;
+  overflow-x: hidden; /* stop horizontal scroll on mobile */
+}
+
+main { padding: 16px; }
+.container { max-width: 1000px; margin: 0 auto; padding: 12px; }
+
+.btn {
+  background: linear-gradient(180deg, #2b8cff, #1f7bf0);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn[aria-pressed="true"] { filter: brightness(1.06); }
+
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+
+.grid { display: grid; gap: 12px; }
+
+/* Headings */
+h1 { font-size: 28px; margin: 8px 0 12px; letter-spacing: 0.4px; }
+h3 { margin: 0 0 8px; font-size: 18px; }
+
+/* Detection overlay */
+.imgWrap { position: relative; display: block; width: 100%; max-width: 640px; }
+.overlayBox {
+  position: absolute; border: 2px solid rgba(220,38,38,0.95);
+  box-shadow: 0 0 0 2px rgba(220,38,38,0.2);
+  border-radius: 6px; pointer-events: none;
+}
+
+/* Two-column -> one-column on phones */
+.twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 768px) { .twoCol { grid-template-columns: 1fr !important; } }
+
+
+/* Media boxes are always contained */
+.media-box, .media-box canvas, .media-box img,
+video, img, canvas {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Clamp any tall side “HUD” cards used on the home page */
+.hud, .hud-card, .pill, .feature, .panel {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Links in dark bg */
+a { color: #8ec6ff; }
+a:hover { text-decoration: underline; }
