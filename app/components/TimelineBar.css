@@ -1,0 +1,103 @@
+/* app/components/TimelineBar.css */
+:root{
+  --tw-brand-1:#4da3ff;
+  --tw-brand-2:#19d1a5;
+  --tw-brand-3:#7cf7a0;
+}
+
+.tw-timeline { position: relative; width: 100%; padding: 12px 0 28px; overflow: visible; }
+
+.tw-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 6px 16px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+
+/* full-length brand gradient “map” */
+.tw-track {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--tw-brand-1), var(--tw-brand-2) 55%, var(--tw-brand-3));
+  opacity: 0.35;
+}
+
+/* progress wash to hint movement without neon */
+.tw-progress {
+  position: absolute; inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.25), rgba(255,255,255,0.02));
+  mix-blend-mode: screen;
+  transition: width 220ms ease;
+}
+
+/* ticks */
+.tw-ticks { position: absolute; inset: 0; pointer-events: none; }
+.tw-tick {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.25);
+  pointer-events: auto; cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.tw-tick:hover { transform: translate(-50%, -50%) scale(1.15); background: #fff; }
+.tw-tick.active { background: #fff; }
+
+/* thumb */
+.tw-thumb { position: absolute; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.tw-thumb-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.07), 0 8px 20px rgba(0,0,0,0.45);
+}
+
+/* tooltip */
+.tw-tooltip {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; padding: 8px 10px; border-radius: 10px;
+  background: rgba(16,18,22,0.95); color: #fff; font-size: 12px; line-height: 1.2;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35); pointer-events: none;
+}
+.tw-tooltip::after{
+  content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: rgba(16,18,22,0.95);
+}
+
+/* accessible, invisible input */
+.tw-range {
+  position: absolute; left: 0; right: 0; top: -6px; height: 26px;
+  appearance: none; background: transparent; outline: none; width: 100%;
+}
+.tw-range::-webkit-slider-thumb { appearance: none; width: 0; height: 0; }
+.tw-range::-moz-range-thumb     { width: 0; height: 0; border: 0; }
+.tw-range::-webkit-slider-runnable-track { height: 0; }
+.tw-range::-moz-range-track { height: 0; }
+
+/* labels */
+.tw-labels { position: relative; margin-top: 8px; height: 16px; color: rgba(255,255,255,0.85); font-size: 13px; }
+.tw-label { position: absolute; transform: translateX(-50%); user-select: none; pointer-events: none; transition: color 160ms ease; }
+.tw-label.current { color: #fff; font-weight: 600; }
+
+/* ─── Mobile polish ───────────────────────────────────────────── */
+@media (max-width: 720px){
+  .tw-timeline{ padding: 10px 0 24px; }
+  .tw-labels{ height: 14px; font-size: 12px; }
+  .tw-range{ top: -12px; height: 44px; }          /* bigger touch area */
+  .tw-tick{ width: 12px; height:12px; }           /* bigger dots */
+  .tw-thumb-dot{ width: 18px; height:18px; }
+  .tw-tooltip{ font-size: 11px; bottom: 22px; }
+}
+
+/* Only show the CURRENT label on very narrow phones to avoid crowding */
+@media (max-width: 380px){
+  .tw-label{ opacity:0; }
+  .tw-label.current{ opacity:1; font-weight:700; }
+}
+
+/* Make tick hit-targets chunky without changing visuals */
+.tw-tick::after{
+  content:""; position:absolute; inset:-12px;     /* invisible padding */
+}
+
+.tw-tick:active{ box-shadow: 0 0 0 6px rgba(255,255,255,.08); }

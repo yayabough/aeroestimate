@@ -1,10 +1,8 @@
-// next.config.mjs
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  images: { unoptimized: true }, // fine for now
-  // ⛔️ DO NOT add experimental.appDir
-  // ⛔️ DO NOT add output: 'export'
+  images: { unoptimized: true },
+  // Do NOT set output: 'export'
+  // Do NOT set experimental.appDir
 };
-
 export default nextConfig;
